@@ -22,7 +22,7 @@ jobs:
       run: |
         #### AUFGABE COMPILE, DOCKER BUILD UND PUSH
           # hier ist Platz für maven package und docker build
-          mvn package -Dcheckstyle.skip=true
+          mvn clean package
           echo "$GITHUB_ACCESSTOKEN" | docker login ghcr.io -u alseli4 --password-stdin
           docker build -t ghcr.io/alseli4/pet-clinic:latest .
           docker push ghcr.io/alseli4/pet-clinic:latest
