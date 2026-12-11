@@ -1,28 +1,28 @@
 name: Docker Build and Release
-on: [ push ]
+
+on: [push]
+
 env:
-#### An dieser Stelle müssen eure persönlichen Umgebungsvariablen eingetragen werden
-  # Tipp: Die Token/der API-Key werden als Secrets in den Repository-Settings eingetragen und hier referenziert.
-  # Tipp: Für mvn package muss -Dcheckstyle.skip=true angehängt werden, da die Unternehmens-pptx nen http aufruf in der metadata hat
   GITHUB_ACCESSTOKEN: ${{ secrets.DOCKER_TOKEN }}
+
 jobs:
   compile:
     name: Compile
     runs-on: ubuntu-latest
+
     steps:
-    - uses: actions/checkout@v5
-    - name: Setup Java
-      uses: actions/setup-java@v2
-      with:
-        distribution: temurin
-        java-version: 11
-        cache: maven
-  
-    - name: Compile, build and push
-      run: |
-        #### AUFGABE COMPILE, DOCKER BUILD UND PUSH
-          # hier ist Platz für maven package und docker build
-          mvn clean package
+      - uses: actions/checkout@v5
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '11'
+          cache: maven
+
+      - name: Compile, build and push
+        run: |
+          mvn clean package -Dcheckstyle.skip=true
           echo "$GITHUB_ACCESSTOKEN" | docker login ghcr.io -u alseli4 --password-stdin
           docker build -t ghcr.io/alseli4/pet-clinic:latest .
           docker push ghcr.io/alseli4/pet-clinic:latest
